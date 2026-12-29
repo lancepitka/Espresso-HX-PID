@@ -84,6 +84,7 @@ void NMI_Handler(void)
 void HardFault_Handler(void)
 {
   /* USER CODE BEGIN HardFault_IRQn 0 */
+  HAL_GPIO_WritePin(SSR_EN_GPIO_Port, SSR_EN_Pin, GPIO_PIN_RESET); /* Heater off */
 
   /* USER CODE END HardFault_IRQn 0 */
   while (1)

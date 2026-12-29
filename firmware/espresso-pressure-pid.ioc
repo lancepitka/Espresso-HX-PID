@@ -2,9 +2,10 @@
 ADC1.Channel-1\#ChannelRegularConversion=ADC_CHANNEL_5
 ADC1.ContinuousConvMode=ENABLE
 ADC1.EnableAnalogWatchDog3=true
-ADC1.IPParameters=Rank-1\#ChannelRegularConversion,master,Channel-1\#ChannelRegularConversion,SelectedChannel,SamplingTime-1\#ChannelRegularConversion,NbrOfConversionFlag,ContinuousConvMode,NbrOfConversion,OversamplingMode,Ratio,EnableAnalogWatchDog3
+ADC1.IPParameters=Rank-1\#ChannelRegularConversion,master,Channel-1\#ChannelRegularConversion,SelectedChannel,SamplingTime-1\#ChannelRegularConversion,NbrOfConversionFlag,ContinuousConvMode,NbrOfConversion,OversamplingMode,Ratio,EnableAnalogWatchDog3,Overrun
 ADC1.NbrOfConversion=1
 ADC1.NbrOfConversionFlag=1
+ADC1.Overrun=ADC_OVR_DATA_OVERWRITTEN
 ADC1.OversamplingMode=ENABLE
 ADC1.Rank-1\#ChannelRegularConversion=1
 ADC1.Ratio=ADC_OVERSAMPLING_RATIO_16

@@ -67,6 +67,8 @@ extern C
 #ifndef SH1106_HEIGHT
 #define SH1106_HEIGHT 64
 #endif
+/* Number of 8 pixel tall pages */
+#define SH1106_PAGES (SH1106_HEIGHT / 8)
 
     /**
      * @brief  SH1106 color enumeration
@@ -93,6 +95,13 @@ extern C
      * @retval None
      */
     void SH1106_UpdateScreen(void);
+
+    /**
+     * @brief  Updates one page (8 pixel tall row) from internal RAM to LCD
+     * @param  page: Page to update, 0 to SH1106_PAGES - 1
+     * @retval None
+     */
+    void SH1106_UpdatePage(uint8_t page);
 
     /**
      * @brief  Toggles pixels invertion inside internal RAM

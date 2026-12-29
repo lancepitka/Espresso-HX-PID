@@ -172,6 +172,7 @@ int __io_putchar(int ch)
 void Error_Handler(void)
 {
   /* USER CODE BEGIN Error_Handler_Debug */
+    HAL_GPIO_WritePin(SSR_EN_GPIO_Port, SSR_EN_Pin, GPIO_PIN_RESET); /* Heater off */
     /* User can add his own implementation to report the HAL error return state */
     __disable_irq();
     while (1)

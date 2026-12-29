@@ -58,7 +58,7 @@ uint8_t SH1106_Init(I2C_HandleTypeDef* I2Cx)
     SH1106_I2C = I2Cx;
 
     /* Check if LCD connected to I2C */
-    if (HAL_I2C_IsDeviceReady(SH1106_I2C, SH1106_I2C_ADDR, 1, 20000) != HAL_OK)
+    if (HAL_I2C_IsDeviceReady(SH1106_I2C, SH1106_I2C_ADDR, 1, 100) != HAL_OK)
     {
         /* Return false */
         return 0;
@@ -111,18 +111,21 @@ uint8_t SH1106_Init(I2C_HandleTypeDef* I2Cx)
     return 1;
 }
 
+void SH1106_UpdatePage(uint8_t page)
+{
+    SH1106_WRITECOMMAND(0xB0 + page);
+    SH1106_WRITECOMMAND(0x00);
+    SH1106_WRITECOMMAND(0x10);
+
+    /* Write multi data */
+    SH1106_I2C_WriteMulti(SH1106_I2C_ADDR, 0x40, &SH1106_Buffer[SH1106_WIDTH * page], SH1106_WIDTH);
+}
+
 void SH1106_UpdateScreen(void)
 {
-    uint8_t m;
-
-    for (m = 0; m < 8; m++)
+    for (uint8_t page = 0; page < SH1106_PAGES; page++)
     {
-        SH1106_WRITECOMMAND(0xB0 + m);
-        SH1106_WRITECOMMAND(0x00);
-        SH1106_WRITECOMMAND(0x10);
-
-        /* Write multi data */
-        SH1106_I2C_WriteMulti(SH1106_I2C_ADDR, 0x40, &SH1106_Buffer[SH1106_WIDTH * m], SH1106_WIDTH);
+        SH1106_UpdatePage(page);
     }
 }
 
