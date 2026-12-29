@@ -31,6 +31,13 @@ float pid_update(struct pid_ctrl_t* pid, float setpoint, float meas, float dt)
     pid->lastMeas = meas;
     pid->primed   = true;
 
+    /* Far below the setpoint the integral says nothing about the power needed to hold it. Clearing it stops
+       an overshoot when heating resumes, e.g. after the machine's power saving has cut the heater */
+    if (error > pid->iZone)
+    {
+        pid->integral = 0.0f;
+    }
+
     float pd  = pid->kp * error - pid->kd * pid->dMeas;
     float out = pd + pid->integral;
 

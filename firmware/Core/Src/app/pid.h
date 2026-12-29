@@ -14,6 +14,7 @@ typedef struct pid_ctrl_t
     float ki;       /* Output per unit of error, per second */
     float kd;       /* Output per unit/second of measurement change */
     float dTau;     /* Derivative low pass time constant, seconds */
+    float iZone;    /* The integral is cleared when the measurement is further than this below the setpoint */
     float integral; /* Integral term, in output units */
     float dMeas;    /* Filtered rate of change of the measurement */
     float lastMeas;

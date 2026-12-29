@@ -30,10 +30,11 @@
 #define HEATER_LOG_MS    1000U
 
 /* Starting gains, picked on a simulated boiler. Units are bar and seconds. Tune on the machine */
-#define HEATER_KP    3.0f
-#define HEATER_KI    0.02f
-#define HEATER_KD    15.0f
-#define HEATER_D_TAU 2.0f
+#define HEATER_KP     3.0f
+#define HEATER_KI     0.02f
+#define HEATER_KD     15.0f
+#define HEATER_D_TAU  2.0f
+#define HEATER_I_ZONE 0.3f
 
 static void heater_lp(void);
 static void heater_set_setpoint(uint16_t mbar);
@@ -69,13 +70,14 @@ heater_hdlr_t* heater_init(struct adc_hdlr_t* _adc)
         return NULL;
     }
 
-    heater_dev.adc      = _adc;
-    heater_dev.pid.kp   = HEATER_KP;
-    heater_dev.pid.ki   = HEATER_KI;
-    heater_dev.pid.kd   = HEATER_KD;
-    heater_dev.pid.dTau = HEATER_D_TAU;
-    heater_dev.badTick  = HAL_GetTick();
-    heater_dev.logTick  = HAL_GetTick();
+    heater_dev.adc       = _adc;
+    heater_dev.pid.kp    = HEATER_KP;
+    heater_dev.pid.ki    = HEATER_KI;
+    heater_dev.pid.kd    = HEATER_KD;
+    heater_dev.pid.dTau  = HEATER_D_TAU;
+    heater_dev.pid.iZone = HEATER_I_ZONE;
+    heater_dev.badTick   = HAL_GetTick();
+    heater_dev.logTick   = HAL_GetTick();
 
     return &heater_hdlr;
 }
